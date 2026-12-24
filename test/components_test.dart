@@ -424,7 +424,7 @@ STATUS:CONFIRMED\r
 CATEGORIES:CONFERENCE\r
 SUMMARY:Networld+Interop Conference\r
 DESCRIPTION:Networld+Interop Conference \r
-  and Exhibit\nAtlanta World Congress Center\n\r
+ and Exhibit\nAtlanta World Congress Center\n\r
  Atlanta, Georgia\r
 END:VEVENT\r
 END:VCALENDAR\r
@@ -807,14 +807,14 @@ CLASS:PUBLIC\r
 CATEGORIES:Project Report,XYZ,Weekly Meeting\r
 DESCRIPTION:Project xyz Review Meeting Minutes\n\r
  Agenda\n1. Review of project version 1.0 requirements.\n2. \r
-  Definition \r
+ Definition \r
  of project processes.\n3. Review of project schedule.\n\r
  Participants: John Smith, Jane Doe, Jim Dandy\n-It was \r
-  decided that the requirements need to be signed off by \r
-  product marketing.\n-Project processes were accepted.\n\r
+ decided that the requirements need to be signed off by \r
+ product marketing.\n-Project processes were accepted.\n\r
  -Project schedule needs to account for scheduled holidays \r
-  and employee vacation time. Check with HR for specific \r
-  dates.\n-New schedule will be distributed by Friday.\n-\r
+ and employee vacation time. Check with HR for specific \r
+ dates.\n-New schedule will be distributed by Friday.\n-\r
  Next weeks meeting is cancelled. No meeting until 3/23.\r
 END:VJOURNAL\r
 END:VCALENDAR\r

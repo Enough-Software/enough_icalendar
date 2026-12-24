@@ -483,9 +483,9 @@ VERSION:2.0\r
 BEGIN:VEVENT\r
 ORGANIZER:mailto:a@example.com\r
 ATTENDEE;PARTSTAT=ACCEPTED;DELEGATED-\r
-  FROM="mailto:c@example.com":mailto:e@example.com\r
+ FROM="mailto:c@example.com":mailto:e@example.com\r
 ATTENDEE;PARTSTAT=DELEGATED;\r
-  DELEGATED-TO="mailto:e@example.com":mailto:c@example.com\r
+ DELEGATED-TO="mailto:e@example.com":mailto:c@example.com\r
 UID:calsrv.example.com-873970198738777@example.com\r
 SEQUENCE:0\r
 REQUEST-STATUS:2.0;Success\r
@@ -529,9 +529,9 @@ VERSION:2.0\r
 BEGIN:VEVENT\r
 ORGANIZER:mailto:a@example.com\r
 ATTENDEE;PARTSTAT=DECLINED;\r
-  DELEGATED-FROM="mailto:c@example.com":mailto:e@example.com\r
+ DELEGATED-FROM="mailto:c@example.com":mailto:e@example.com\r
 ATTENDEE;PARTSTAT=DELEGATED;\r
-  DELEGATED-TO="mailto:e@example.com":mailto:c@example.com\r
+ DELEGATED-TO="mailto:e@example.com":mailto:c@example.com\r
 COMMENT:Sorry, I will be out of town at that time.\r
 UID:calsrv.example.com-873970198738777@example.com\r
 SEQUENCE:0\r
@@ -574,7 +574,7 @@ VERSION:2.0\r
 BEGIN:VEVENT\r
 ORGANIZER:mailto:a@example.com\r
 ATTENDEE;PARTSTAT=DECLINED;\r
-  DELEGATED-FROM="mailto:c@example.com":mailto:e@example.com\r
+ DELEGATED-FROM="mailto:c@example.com":mailto:e@example.com\r
 ATTENDEE;RSVP=TRUE:mailto:c@example.com\r
 UID:calsrv.example.com-873970198738777@example.com\r
 SEQUENCE:0\r
@@ -583,7 +583,7 @@ DTSTART:19970701T180000Z\r
 DTEND:19970701T200000Z\r
 DTSTAMP:19970614T200000Z\r
 COMMENT:DELEGATE (ATTENDEE mailto:e@example.com) DECLINED YOUR \r
-  INVITATION\r
+ INVITATION\r
 END:VEVENT\r
 END:VCALENDAR\r
 ''';

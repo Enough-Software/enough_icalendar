@@ -379,7 +379,8 @@ abstract class VComponent {
       final current = input[i];
       if (buffer != null) {
         if (current.startsWithWhiteSpace()) {
-          buffer.write(current.trimLeft());
+          // RFC 5545 §3.1 removes one space or tab after CRLF, not all of them.
+          buffer.write(current.substring(1));
           if (i == input.length - 1) {
             output.add(buffer.toString());
           }

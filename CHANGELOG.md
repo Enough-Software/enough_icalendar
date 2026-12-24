@@ -1,3 +1,6 @@
+# Unreleased
+- Preserve spaces in folded content lines by removing exactly one space or tab after CRLF, as required by RFC 5545.
+
 # 0.17.0
 - Updated dependencies
 
