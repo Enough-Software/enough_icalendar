@@ -1056,8 +1056,11 @@ class TextProperty extends Property {
     if (value == null) {
       return null;
     }
-    value = value.replaceAll(',', '\\,');
-    value = value.replaceAll('\n', '\\n');
+    value = value
+        .replaceAll(r'\', r'\\')
+        .replaceAll(';', r'\;')
+        .replaceAll(',', r'\,')
+        .replaceAll('\n', r'\n');
     final prop = TextProperty('$name:$value');
     if (language != null) {
       prop.setParameter(
@@ -1075,12 +1078,14 @@ class TextProperty extends Property {
     return prop;
   }
 
-  /// Parses the [textValue] by unescaping commas and newline characters.
-  static String parseText(String textValue) {
-    textValue = textValue.replaceAll('\\,', ',');
-    textValue = textValue.replaceAll('\\n', '\n');
-    return textValue;
-  }
+  static final _textEscape = RegExp(r'\\([\\;,nN])');
+
+  /// Decodes RFC 5545 TEXT escapes in [textValue].
+  static String parseText(String textValue) =>
+      textValue.replaceAllMapped(_textEscape, (match) {
+        final escaped = match[1]!;
+        return escaped == 'n' || escaped == 'N' ? '\n' : escaped;
+      });
 }
 
 /// Property that defines the iTIP method.

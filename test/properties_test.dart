@@ -3,6 +3,16 @@ import 'package:test/test.dart';
 
 void main() {
   group('Direct Property Instantiation', () {
+    test('TEXT escapes are decoded once and round-trip', () {
+      const escaped = r'Path: C:\\new\; A\, B\NNext\nLast';
+      const decoded = 'Path: C:\\new; A, B\nNext\nLast';
+      expect(TextProperty('DESCRIPTION:$escaped').text, decoded);
+
+      final property = TextProperty.create('DESCRIPTION', decoded)!;
+      expect(property.textValue, r'Path: C:\\new\; A\, B\nNext\nLast');
+      expect(property.text, decoded);
+    });
+
     test('OrganizerProperty', () {
       final prop = OrganizerProperty(
         'ORGANIZER;CN="Covidzentrum Bremen":MAILTO:sofortsupport@ticket.io',
