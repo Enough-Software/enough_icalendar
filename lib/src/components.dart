@@ -192,8 +192,8 @@ abstract class VComponent {
 
   /// Parses the component from the specified [text].
   ///
-  /// When succeeding, this returns a [VCalendar], [VEvent] or similar
-  /// component as defined by the given [text].
+  /// The given [text] determines the root component type. If the root is not
+  /// assignable to [T], this throws a [FormatException].
   ///
   /// The [text] can either contain `\r\n` (`CRLF`) or `\n` line-breaks, when
   /// both line-break types are present in the [text], `CRLF` line-breaks
@@ -206,7 +206,7 @@ abstract class VComponent {
   /// Define the [customParser] if you want to support specific properties.
   /// Note that unknown properties will be made available with [getProperty],
   /// e.g. `final value = component.getProperty('X-NAME')?.textValue;`
-  static VComponent parse(
+  static T parse<T extends VComponent>(
     String text, {
     Property? Function(String name, String definition)? customParser,
   }) {
@@ -215,13 +215,13 @@ abstract class VComponent {
       throw FormatException('Invalid input: [$text]');
     }
 
-    return parseLines(lines, customParser: customParser);
+    return parseLines<T>(lines, customParser: customParser);
   }
 
   /// Parses the component from the specified text [lines].
   ///
   /// Compare [parse] for details.
-  static VComponent parseLines(
+  static T parseLines<T extends VComponent>(
     List<String> lines, {
     Property? Function(String name, String definition)? customParser,
   }) {
@@ -260,6 +260,11 @@ abstract class VComponent {
       }
     }
 
+    if (root is! T) {
+      throw FormatException(
+        'Expected root component $T, got ${root.runtimeType}.',
+      );
+    }
     return root;
   }
 

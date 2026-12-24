@@ -27,10 +27,8 @@ SUMMARY:Bastille Day Party
 GEO:48.85299;2.36885
 END:VEVENT
 END:VCALENDAR''';
-  // As text can contain different elements,
-  // VComponent.parse returns the generic VComponent base class.
-  // In this case I am sure it's a VCalendar, so I can cast it directly:
-  final icalendar = VComponent.parse(text) as VCalendar;
+  // Specify the expected root type to parse without a cast.
+  final icalendar = VComponent.parse<VCalendar>(text);
   print(icalendar.productId);
   final event = icalendar.event;
   if (event == null) {

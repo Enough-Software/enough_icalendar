@@ -1,3 +1,6 @@
+# Unreleased
+- Allow `VComponent.parse<T>` and `VComponent.parseLines<T>` to return a typed root component without a cast.
+
 # 0.18.0
 - Preserve spaces in folded content lines by removing exactly one space or tab after CRLF, as required by RFC 5545.
 - Decode escaped semicolons in iTIP invitation descriptions and handle all RFC 5545 `TEXT` escapes in one pass.

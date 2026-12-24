@@ -321,7 +321,7 @@ END:VCALENDAR
 ''';
       iCalendar = VComponent.parse(input);
       expect(iCalendar, isA<VCalendar>());
-      expect((iCalendar as VCalendar).method, Method.counter);
+      expect(iCalendar.method, Method.counter);
       event = iCalendar.children.first;
       expect(event, isA<VEvent>());
       expect((event as VEvent).sequence, 0);
@@ -359,7 +359,7 @@ END:VCALENDAR''';
 
       iCalendar = VComponent.parse(input);
       expect(iCalendar, isA<VCalendar>());
-      expect((iCalendar as VCalendar).method, Method.request);
+      expect(iCalendar.method, Method.request);
       event = iCalendar.children.first;
       expect(event, isA<VEvent>());
       expect((event as VEvent).sequence, 1);
@@ -384,7 +384,7 @@ END:VCALENDAR''';
 
       iCalendar = VComponent.parse(input);
       expect(iCalendar, isA<VCalendar>());
-      expect((iCalendar as VCalendar).method, Method.declineCounter);
+      expect(iCalendar.method, Method.declineCounter);
       event = iCalendar.children.first;
       expect(event, isA<VEvent>());
       expect((event as VEvent).sequence, 0);
@@ -450,7 +450,7 @@ END:VCALENDAR\r
 ''';
       iCalendar = VComponent.parse(input);
       expect(iCalendar, isA<VCalendar>());
-      expect((iCalendar as VCalendar).method, Method.request);
+      expect(iCalendar.method, Method.request);
       event = iCalendar.children.first;
       expect(event, isA<VEvent>());
       expect((event as VEvent).sequence, 0);
@@ -589,7 +589,7 @@ END:VCALENDAR\r
 ''';
       iCalendar = VComponent.parse(input);
       expect(iCalendar, isA<VCalendar>());
-      expect((iCalendar as VCalendar).method, Method.request);
+      expect(iCalendar.method, Method.request);
       event = iCalendar.children.first;
       expect(event, isA<VEvent>());
       expect((event as VEvent).sequence, 0);
@@ -716,7 +716,7 @@ END:VCALENDAR
 ''';
       iCalendar = VComponent.parse(input);
       expect(iCalendar, isA<VCalendar>());
-      expect((iCalendar as VCalendar).method, Method.request);
+      expect(iCalendar.method, Method.request);
       event = iCalendar.children.first;
       expect(event, isA<VEvent>());
       expect((event as VEvent).sequence, 2);

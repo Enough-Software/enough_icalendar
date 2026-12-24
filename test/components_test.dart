@@ -224,6 +224,43 @@ END:VCALENDAR
     });
   });
 
+  group('Typed parsing', () {
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Example//Calendar//EN',
+      'BEGIN:VEVENT',
+      'UID:typed@example.com',
+      'DTSTAMP:20240302T140000Z',
+      'DTSTART:20240302T150000Z',
+      'SUMMARY:Typed parsing',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ];
+
+    test('parse types the root without restricting its children', () {
+      final calendar = VComponent.parse<VCalendar>(lines.join('\r\n'));
+      expect(calendar.event?.summary, 'Typed parsing');
+    });
+
+    test('parseLines infers the expected type from context', () {
+      final VCalendar calendar = VComponent.parseLines(lines);
+      expect(calendar.event?.uid, 'typed@example.com');
+    });
+
+    test('parse and parseLines reject a mismatched root type', () {
+      final mismatch = throwsA(
+        isA<FormatException>().having(
+          (error) => error.message,
+          'message',
+          'Expected root component VEvent, got VCalendar.',
+        ),
+      );
+      expect(() => VComponent.parse<VEvent>(lines.join('\r\n')), mismatch);
+      expect(() => VComponent.parseLines<VEvent>(lines), mismatch);
+    });
+  });
+
   group('Calendar Tests', () {
     test('Calendar simple - unix linebreaks', () {
       const text = '''BEGIN:VCALENDAR
