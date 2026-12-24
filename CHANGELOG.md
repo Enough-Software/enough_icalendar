@@ -1,4 +1,4 @@
-# Unreleased
+# 0.19.0
 - Allow `VComponent.parse<T>` and `VComponent.parseLines<T>` to return a typed root component without a cast.
 
 # 0.18.0
