@@ -1,10 +1,6 @@
 # 0.18.0
-
-- **Compatibility:** Requires Dart 3.11 or later (but below 4.0). Updated `collection` to `^1.19.1` and refreshed development dependencies.
-- Preserve meaningful whitespace when unfolding RFC 5545 content lines: remove exactly one space or tab after CRLF.
-- Decode RFC 5545 `TEXT` escapes in one pass, including escaped semicolons in iTIP invitations. Escape semicolons and literal backslashes when creating text properties so they round-trip correctly.
-- Add offline regression tests using GOV.UK and IETF calendar exports and Google Calendar, Stalwart, and Nextcloud iTIP messages.
-- Expand API documentation and refresh code formatting.
+- Preserve spaces in folded content lines by removing exactly one space or tab after CRLF, as required by RFC 5545.
+- Decode escaped semicolons in iTIP invitation descriptions and handle all RFC 5545 `TEXT` escapes in one pass.
 
 # 0.17.0
 - Updated dependencies
