@@ -932,18 +932,27 @@ class CategoriesProperty extends Property {
   static const String propertyName = 'CATEGORIES';
 
   /// The comma-separated categories.
-  List<String> get categories => textValue.split(',');
+  List<String> get categories =>
+      textValue.split(_separator).map(TextProperty.parseText).toList();
+
+  /// A comma that is not escaped with a backslash.
+  static final _separator = RegExp(r'(?<=(?<!\\)(?:\\\\)*),');
 
   /// Creates a new categories property when [value] is not null.
   static CategoriesProperty? create(List<String>? value) {
     if (value == null) {
       return null;
     }
-    final containsComma = value.any((t) => t.contains(','));
-    if (containsComma) {
-      value = value.map((t) => '"$t"').toList();
-    }
-    final text = value.join(',');
+    final text = value
+        .map(
+          (category) => category
+              .replaceAll(r'\', r'\\')
+              .replaceAll(';', r'\;')
+              .replaceAll(',', r'\,')
+              .replaceAll('\n', r'\n'),
+        )
+        .join(',');
+
     return CategoriesProperty('$propertyName:$text');
   }
 }

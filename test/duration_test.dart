@@ -13,4 +13,29 @@ void main() {
     expect(duration.minutes, 0);
     expect(duration.seconds, 0);
   });
+
+  group('negative durations', () {
+    test('toDuration is negative', () {
+      expect(
+        IsoDuration.parse('-PT15M').toDuration(),
+        const Duration(minutes: -15),
+      );
+    });
+
+    test('addTo subtracts and keeps UTC', () {
+      final start = DateTime.utc(2026, 1, 1, 12);
+      expect(
+        IsoDuration.parse('-PT15M').addTo(start),
+        DateTime.utc(2026, 1, 1, 11, 45),
+      );
+      expect(
+        IsoDuration.parse('-P1Y2M').addTo(start),
+        DateTime.utc(2024, 11, 1, 12),
+      );
+    });
+
+    test('toIso splits the absolute value', () {
+      expect(const Duration(minutes: -90).toIso().toString(), '-PT1H30M0S');
+    });
+  });
 }
