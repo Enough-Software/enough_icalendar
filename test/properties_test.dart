@@ -230,4 +230,15 @@ void main() {
       expect(prop.periods[2].endDate, DateTime.utc(1997, 03, 09, 00, 00, 00));
     },
   );
+
+  test('common name with a colon is quoted', () {
+    final attendee = AttendeeProperty.create(
+      attendeeEmail: 'a@example.com',
+      commonName: 'Room: 4',
+    )!;
+    final parsed =
+        Property.parseProperty(attendee.toString().trim()) as AttendeeProperty;
+    expect(parsed.commonName, 'Room: 4');
+    expect(parsed.email, 'a@example.com');
+  });
 }

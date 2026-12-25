@@ -197,7 +197,7 @@ class TextParameter extends Parameter<String> {
   String get text => value;
 
   static String _convertToSafeText(String value) {
-    if (value.contains(';') || value.contains(',')) {
+    if (value.contains(';') || value.contains(',') || value.contains(':')) {
       return '"$value"';
     }
 
