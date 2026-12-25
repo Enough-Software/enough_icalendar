@@ -231,6 +231,17 @@ void main() {
     },
   );
 
+  test('common name with a colon is quoted', () {
+    final attendee = AttendeeProperty.create(
+      attendeeEmail: 'a@example.com',
+      commonName: 'Room: 4',
+    )!;
+    final parsed =
+        Property.parseProperty(attendee.toString().trim()) as AttendeeProperty;
+    expect(parsed.commonName, 'Room: 4');
+    expect(parsed.email, 'a@example.com');
+  });
+
   group('categories', () {
     test('splits on unescaped commas only', () {
       expect(CategoriesProperty(r'CATEGORIES:a\,b,c\\,d').categories, [
