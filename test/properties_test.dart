@@ -241,4 +241,21 @@ void main() {
     expect(parsed.commonName, 'Room: 4');
     expect(parsed.email, 'a@example.com');
   });
+
+  group('categories', () {
+    test('splits on unescaped commas only', () {
+      expect(CategoriesProperty(r'CATEGORIES:a\,b,c\\,d').categories, [
+        'a,b',
+        r'c\',
+        'd',
+      ]);
+    });
+
+    test('round trip with special characters', () {
+      const categories = ['Sales, EMEA', 'a;b', r'c\d', 'e'];
+      final property = CategoriesProperty.create(categories)!;
+      expect(property.textValue, r'Sales\, EMEA,a\;b,c\\d,e');
+      expect(property.categories, categories);
+    });
+  });
 }
