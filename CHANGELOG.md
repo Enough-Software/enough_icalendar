@@ -1,3 +1,11 @@
+# 0.20.0
+- Preserve the sign of negative durations when converting between `Duration` and `IsoDuration` or applying an `IsoDuration` to a date. Applying a duration also preserves whether the input is UTC. ([#19](https://github.com/Enough-Software/enough_icalendar/pull/19))
+- Quote parameter values containing a colon so common names such as `Room: 4` parse correctly. ([#20](https://github.com/Enough-Software/enough_icalendar/pull/20))
+- Keep emoji and other Unicode characters represented by surrogate pairs intact when folding long content lines. ([#21](https://github.com/Enough-Software/enough_icalendar/pull/21))
+- Escape and unescape `CATEGORIES` values correctly, splitting the list only on unescaped commas. ([#22](https://github.com/Enough-Software/enough_icalendar/pull/22))
+
+Thanks to [Saiyam Verma](https://github.com/Vermasaiyam) for all four fixes.
+
 # 0.19.0
 - Allow `VComponent.parse<T>` and `VComponent.parseLines<T>` to return a typed root component without a cast.
 

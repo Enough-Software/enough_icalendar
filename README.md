@@ -7,7 +7,7 @@ Add this dependency your pubspec.yaml file:
 
 ```
 dependencies:
-  enough_icalendar: ^0.10.0
+  enough_icalendar: ^0.20.0
 ```
 The latest version or `enough_icalendar` is [![enough_icalendar version](https://img.shields.io/pub/v/enough_icalendar.svg)](https://pub.dartlang.org/packages/enough_icalendar).
 
@@ -300,9 +300,12 @@ Please file feature requests and bugs at the [issue tracker][tracker].
 * Use [enough_icalendar_export](https://pub.dev/packages/enough_icalendar_export) to export calendar invites to the native calendar
 * Check out [enough_mail_icalendar](https://pub.dev/packages/enough_mail_icalendar) for handling calendar invites in emails
 
-## Null-Safety
-`enough_icalendar` is null-safe.
 
 ## License
 `enough_icalendar` is licensed under the commercial friendly [Mozilla Public License 2.0](LICENSE)
 
+
+## Thanks to all Contributors!!
+<a href="https://github.com/Enough-Software/enough_icalendar/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Enough-Software/enough_icalendar" />
+</a>
