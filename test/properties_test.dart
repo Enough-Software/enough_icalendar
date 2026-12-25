@@ -231,6 +231,18 @@ void main() {
     },
   );
 
+  test('folding keeps emoji whole', () {
+    // Put an emoji across each of the first two line breaks.
+    final text = '${'a' * 63}😀${'b' * 69}😀${'c' * 80}';
+    final rendered = TextProperty.create('SUMMARY', text).toString();
+    final lines = rendered.split('\r\n');
+    for (final line in lines.where((line) => line.isNotEmpty)) {
+      expect(String.fromCharCodes(line.runes), line);
+      expect(line.runes.any((r) => r >= 0xD800 && r <= 0xDFFF), isFalse);
+    }
+    expect(lines.join().replaceAll(' ', ''), 'SUMMARY:$text');
+  });
+
   test('common name with a colon is quoted', () {
     final attendee = AttendeeProperty.create(
       attendeeEmail: 'a@example.com',

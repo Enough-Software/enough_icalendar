@@ -382,16 +382,20 @@ class Property {
       // wrap parameter:
       final definition = buffer.toString();
       final wrappedBuffer = StringBuffer();
-      var startIndex = 72;
+      // Don't split a surrogate pair, e.g. an emoji, over two lines.
+      int cut(int end) =>
+          (definition.codeUnitAt(end - 1) & 0xFC00) == 0xD800 ? end - 1 : end;
+      var startIndex = cut(72);
       wrappedBuffer
         ..write(definition.substring(0, startIndex))
         ..write('\r\n');
       while (startIndex < definition.length - 73) {
+        final end = cut(startIndex + 71);
         wrappedBuffer
           ..write(' ')
-          ..write(definition.substring(startIndex, startIndex + 71))
+          ..write(definition.substring(startIndex, end))
           ..write('\r\n');
-        startIndex += 71;
+        startIndex = end;
       }
       if (startIndex < definition.length) {
         wrappedBuffer
