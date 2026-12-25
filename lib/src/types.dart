@@ -1685,27 +1685,27 @@ class IsoDuration {
   /// The `days` are converted by assuming 365 days per year and 30 days
   /// per month: `days: years * 365 + months * 30 + weeks * 7 + days`
   /// Compare [addTo] for a better handling of this duration.
-  Duration toDuration() => Duration(
-    days: years * 365 + months * 30 + weeks * 7 + days,
-    hours: hours,
-    minutes: minutes,
-    seconds: seconds,
-  );
+  Duration toDuration() {
+    final duration = Duration(
+      days: years * 365 + months * 30 + weeks * 7 + days,
+      hours: hours,
+      minutes: minutes,
+      seconds: seconds,
+    );
+
+    return isNegativeDuration ? -duration : duration;
+  }
 
   /// Adds this duration to the given [input] DateTime.
   ///
   /// This is adding this duration precisely and is better than
   /// [toDuration] in most cases.
   DateTime addTo(DateTime input) {
-    var y = input.year + years;
-    var m = input.month + months;
-    while (m > 12) {
-      y++;
-      m -= 12;
-    }
-    final intermediate = DateTime(
-      y,
-      m,
+    final sign = isNegativeDuration ? -1 : 1;
+    final create = input.isUtc ? DateTime.utc : DateTime.new;
+    final intermediate = create(
+      input.year + sign * years,
+      input.month + sign * months,
       input.day,
       input.hour,
       input.minute,
@@ -1720,7 +1720,7 @@ class IsoDuration {
       seconds: seconds,
     );
 
-    return intermediate.add(duration);
+    return intermediate.add(duration * sign);
   }
 
   /// Parses the given [textValue] into a duration.
@@ -1798,13 +1798,14 @@ extension DurationExtension on Duration {
     final isNegativeDuration = isNegative;
 
     // Convert the absolute value of each duration component
-    final years = inDays ~/ 365;
-    final months = (inDays % 365) ~/ 30;
-    final weeks = ((inDays % 365) % 30) ~/ 7;
-    final days = ((inDays % 365) % 30) % 7;
-    final hours = inHours % 24;
-    final minutes = inMinutes % 60;
-    final seconds = inSeconds % 60;
+    final absolute = abs();
+    final years = absolute.inDays ~/ 365;
+    final months = (absolute.inDays % 365) ~/ 30;
+    final weeks = ((absolute.inDays % 365) % 30) ~/ 7;
+    final days = ((absolute.inDays % 365) % 30) % 7;
+    final hours = absolute.inHours % 24;
+    final minutes = absolute.inMinutes % 60;
+    final seconds = absolute.inSeconds % 60;
 
     return IsoDuration(
       years: years,
