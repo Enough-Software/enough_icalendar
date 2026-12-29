@@ -623,7 +623,7 @@ class AttendeeProperty extends UserProperty {
   /// Sets the delegatedFrom URI
   set delegatedFrom(Uri? value) => setOrRemoveParameter(
     ParameterType.delegateFrom,
-    UriParameter.create(ParameterType.delegateTo.typeName ?? '', value),
+    UriParameter.create(ParameterType.delegateFrom.typeName ?? '', value),
   );
 
   /// Retrieves the email of the the user that this attendee has delegated the
