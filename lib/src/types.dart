@@ -1292,18 +1292,18 @@ class UtcOffset {
   @override
   String toString() {
     final buffer = StringBuffer();
-    if (offsetHour < 0) {
-      buffer.write('-');
-    }
+    // RFC 5545 §3.3.14: the sign is required.
+    buffer.write(offsetHour < 0 || offsetMinute < 0 ? '-' : '+');
     final hour = offsetHour.abs();
     if (hour < 10) {
       buffer.write('0');
     }
     buffer.write(hour);
-    if (offsetMinute < 10) {
+    final minute = offsetMinute.abs();
+    if (minute < 10) {
       buffer.write('0');
     }
-    buffer.write(offsetMinute);
+    buffer.write(minute);
     return buffer.toString();
   }
 
@@ -1339,7 +1339,9 @@ class UtcOffset {
     if (minute == null) {
       throw FormatException('Invalid UTC-OFFSET $content');
     }
-    return minute;
+    final value = minute;
+    // `-00` hours cannot carry the sign, so the minutes do.
+    return content.startsWith('-00') ? -value : value;
   }
 }
 
