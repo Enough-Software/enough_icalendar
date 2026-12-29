@@ -1744,6 +1744,9 @@ class IsoDuration {
     /// but even the validator https://icalendar.org/validator.html does
     /// not accept floating numbers.
     ///  So this implementation expects integers, too
+    if (textValue.startsWith('+')) {
+      textValue = textValue.substring(1);
+    }
     if (!(textValue.startsWith('P') || textValue.startsWith('-P'))) {
       throw FormatException(
         'duration content needs to start with P, $textValue is invalid',
