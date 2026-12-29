@@ -771,7 +771,15 @@ class Recurrence {
     final until = this.until;
     if (until != null) {
       buffer.write(';UNTIL=');
-      DateHelper.renderDate(until, buffer);
+      // a local midnight stands for a date without a time.
+      if (!until.isUtc &&
+          until.hour == 0 &&
+          until.minute == 0 &&
+          until.second == 0) {
+        DateHelper.renderDate(until, buffer);
+      } else {
+        buffer.write(DateHelper.toDateTimeString(until));
+      }
     }
     if (count != null) {
       buffer
