@@ -1,3 +1,11 @@
+# 0.21.0
+- Always write the required sign on UTC offsets and preserve negative offsets shorter than one hour, such as `-0030`. ([#23](https://github.com/Enough-Software/enough_icalendar/pull/23))
+- Preserve the time and UTC marker in recurrence rule `UNTIL` values while keeping date-only values date-only. ([#24](https://github.com/Enough-Software/enough_icalendar/pull/24))
+- Store an attendee’s `delegatedFrom` value as `DELEGATED-FROM`, not `DELEGATED-TO`. ([#25](https://github.com/Enough-Software/enough_icalendar/pull/25))
+- Accept an explicit leading `+` when parsing durations such as `+PT15M`. ([#26](https://github.com/Enough-Software/enough_icalendar/pull/26))
+
+Thanks to [Saiyam Verma](https://github.com/Vermasaiyam) for all four fixes.
+
 # 0.20.0
 - Preserve the sign of negative durations when converting between `Duration` and `IsoDuration` or applying an `IsoDuration` to a date. Applying a duration also preserves whether the input is UTC. ([#19](https://github.com/Enough-Software/enough_icalendar/pull/19))
 - Quote parameter values containing a colon so common names such as `Room: 4` parse correctly. ([#20](https://github.com/Enough-Software/enough_icalendar/pull/20))
